@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900">Car Inventory</h2>
+        <p class="mt-1 text-sm text-slate-500">Tap any car to manage services, wash, parts, or sell flow.</p>
+    </div>
+    <a href="{% url 'add_car' %}" class="rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700">Add a Car</a>
+</div>
+
+<div class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <div class="grid grid-cols-12 bg-gradient-to-r from-slate-50 to-brand-50/40 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <div class="col-span-5">Car</div>
+        <div class="col-span-2">Year</div>
+        <div class="col-span-5 text-right">Price / Action</div>
+    </div>
+    {% for car in cars %}
+        <div class="grid grid-cols-12 items-center border-t border-slate-100 px-4 py-4 text-sm transition hover:bg-slate-50/60">
+            <div class="col-span-5">
+                <a href="{% url 'car_actions' car.id %}" class="font-medium text-brand-700 hover:text-brand-600 hover:underline">{{ car.brand }} {{ car.model }}</a>
+            </div>
+            <div class="col-span-2 text-slate-600">{{ car.year }}</div>
+            <div class="col-span-5 text-right">
+                <span class="font-semibold text-slate-900">₹{{ car.price }}</span>
+                <a href="{% url 'car_actions' car.id %}" class="ml-4 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-brand-50 hover:text-brand-700">Manage</a>
+            </div>
+        </div>
+    {% empty %}
+        <div class="px-4 py-8 text-center text-slate-500">No cars available.</div>
+    {% endfor %}
+</div>
+{% endblock %}

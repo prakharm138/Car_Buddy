@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <h2 class="text-2xl font-bold tracking-tight text-slate-900">Sell Your Car</h2>
+    <p class="mt-2 text-sm text-slate-600">Share your vehicle details and our team will get back with the next steps.</p>
+
+    <form method="post" class="mt-6 grid gap-3">
+        {% csrf_token %}
+        {% if selected_car %}
+            <div class="rounded-xl border border-brand-100 bg-brand-50 px-4 py-3 text-sm text-brand-700">
+                Selected Car: <span class="font-semibold">{{ selected_car.brand }} {{ selected_car.model }} ({{ selected_car.year }})</span>
+            </div>
+            <input type="hidden" name="car_id" value="{{ selected_car.id }}">
+        {% else %}
+            <label>Car Details:</label>
+            <input type="text" name="car_details" required>
+        {% endif %}
+
+        <label>Kilometers Run:</label>
+        <input type="number" name="km_run" required>
+
+        <label>Contact Number:</label>
+        <input type="text" name="contact" required>
+
+        <label>Address:</label>
+        <textarea name="address" required></textarea>
+
+        <label>Pick-up Date:</label>
+        <input type="date" name="pickup_date" required>
+
+        <label>Pick-up Time:</label>
+        <input type="time" name="pickup_time" required>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+{% endblock %}

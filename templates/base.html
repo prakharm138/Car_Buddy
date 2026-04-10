@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Buddy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: "#eef7ff",
+                            500: "#2563eb",
+                            600: "#1d4ed8",
+                            700: "#1e40af"
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .aurora {
+            background: radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.32), transparent 34%),
+                        radial-gradient(circle at 85% 15%, rgba(99, 102, 241, 0.3), transparent 30%),
+                        radial-gradient(circle at 70% 80%, rgba(14, 165, 233, 0.22), transparent 28%);
+            filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-800">
+    <div class="fixed inset-0 -z-10 bg-gradient-to-br from-slate-900 via-slate-800 to-brand-700"></div>
+    <div class="fixed inset-0 -z-10 opacity-20 bg-[radial-gradient(circle_at_top_left,_rgba(255,255,255,0.55),_transparent_45%)]"></div>
+    <div class="aurora fixed inset-0 -z-10 opacity-90"></div>
+
+    <header class="sticky top-0 z-20 backdrop-blur-xl bg-slate-950/70 border-b border-white/10">
+        <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+            <a href="/" class="inline-flex items-center gap-2 text-xl font-semibold tracking-tight text-white">
+                <span class="inline-block h-2.5 w-2.5 rounded-full bg-cyan-300 shadow-[0_0_16px_2px_rgba(103,232,249,0.85)]"></span>
+                Car Buddy
+            </a>
+            <div class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 p-1 sm:gap-3">
+                <a href="/cars/garage/" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/10 hover:text-white">My Garage</a>
+                <a href="/cars/" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/10 hover:text-white">Cars</a>
+                <a href="/cars/used/" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/10 hover:text-white">Second-Hand</a>
+                <a href="/services/" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/10 hover:text-white">Services</a>
+                <a href="/orders/" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/10 hover:text-white">Orders</a>
+                <a href="/users/ai-assistant/" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/10 hover:text-white">AI Assistant</a>
+                <a href="/users/dashboard/" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/10 hover:text-white">Dashboard</a>
+                <a href="/orders/notifications/" class="relative rounded-lg px-3 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/10 hover:text-white">Alerts{% if unread_notifications_count %}<span class="ml-1 rounded-full bg-rose-500 px-1.5 py-0.5 text-[10px] font-semibold text-white">{{ unread_notifications_count }}</span>{% endif %}</a>
+            </div>
+        </nav>
+        {% if request.user.is_authenticated %}
+            <div class="mx-auto max-w-6xl px-4 pb-4 sm:px-6 lg:px-8">
+                <div class="rounded-xl border border-white/15 bg-white/10 px-4 py-2 text-sm text-slate-100">
+                    <span class="font-semibold">{{ request.user.username }}</span>
+                    {% if header_user_car %}
+                        <span class="mx-2 text-slate-300">|</span>
+                        <span>Car: <span class="font-semibold">{{ header_user_car.brand }} {{ header_user_car.model }} ({{ header_user_car.year }})</span></span>
+                    {% else %}
+                        <span class="mx-2 text-slate-300">|</span>
+                        <span>Car: <span class="font-semibold">No car added yet</span></span>
+                    {% endif %}
+                </div>
+            </div>
+        {% endif %}
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+        <section class="rounded-3xl bg-white/95 p-6 shadow-[0_20px_90px_-25px_rgba(15,23,42,0.7)] ring-1 ring-white/60 sm:p-8">
+            {% block content %}{% endblock %}
+        </section>
+    </main>
+
+    <footer class="mx-auto max-w-6xl px-4 pb-8 text-center text-sm text-slate-200 sm:px-6 lg:px-8">
+        <p class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">Built for smarter car management and premium service experiences.</p>
+    </footer>
+
+    <script>
+        // Apply a consistent form style to plain Django-rendered fields.
+        document.querySelectorAll("form input, form select, form textarea").forEach((el) => {
+            el.classList.add(
+                "mt-1", "block", "w-full", "rounded-xl", "border", "border-slate-300",
+                "bg-white", "px-4", "py-2.5", "text-sm", "text-slate-700", "shadow-sm",
+                "outline-none", "transition", "focus:border-brand-500", "focus:ring-2", "focus:ring-brand-500/30"
+            );
+        });
+        document.querySelectorAll("form label").forEach((el) => {
+            el.classList.add("mt-3", "block", "text-sm", "font-medium", "text-slate-700");
+        });
+        document.querySelectorAll("form button[type='submit']").forEach((el) => {
+            el.classList.add(
+                "mt-4", "inline-flex", "items-center", "justify-center", "rounded-xl", "bg-brand-600",
+                "px-5", "py-2.5", "text-sm", "font-semibold", "text-white", "shadow-lg", "shadow-brand-600/30",
+                "transition", "hover:bg-brand-700", "hover:shadow-brand-700/30"
+            );
+        });
+        document.querySelectorAll("a[href]").forEach((el) => {
+            if (el.getAttribute("href") === window.location.pathname) {
+                el.classList.add("bg-white/15", "text-white");
+            }
+        });
+    </script>
+</body>
+</html>

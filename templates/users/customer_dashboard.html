@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-bold">Customer Dashboard</h2>
+<p class="mt-1 text-sm text-slate-600">Your recent orders and account activity.</p>
+<div class="mt-4 space-y-3">
+    {% for order in my_orders %}
+        <div class="rounded-xl border border-slate-200 bg-white p-4">
+            <p class="font-semibold">#{{ order.id }} - {{ order.get_order_type_display }}</p>
+            <p class="text-sm text-slate-600">Status: {{ order.get_status_display }} | Pickup: {{ order.scheduled_date }} {{ order.scheduled_time }}</p>
+        </div>
+    {% empty %}
+        <p class="text-sm text-slate-500">No orders available.</p>
+    {% endfor %}
+</div>
+{% endblock %}

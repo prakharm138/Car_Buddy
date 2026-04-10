@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="space-y-6">
+    <div class="rounded-2xl bg-gradient-to-r from-slate-900 to-brand-700 p-6 text-white shadow-xl">
+        <p class="text-xs uppercase tracking-wider text-slate-200">Selected Car</p>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight">{{ car.brand }} {{ car.model }}</h2>
+        <p class="mt-1 text-sm text-slate-200">Year: {{ car.year }} | Price: ₹{{ car.price }}</p>
+    </div>
+
+    <div>
+        <h3 class="text-lg font-semibold text-slate-900">What would you like to do with this car?</h3>
+        <p class="mt-1 text-sm text-slate-600">Choose an option below. The selected car is auto-used in the next step.</p>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+        <a href="{% url 'book_online' %}?car_id={{ car.id }}" class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-lg">
+            <h4 class="font-semibold text-slate-900">Book Online Service</h4>
+            <p class="mt-2 text-sm text-slate-600">Schedule maintenance and pickup.</p>
+        </a>
+        <a href="{% url 'order_parts' %}?car_id={{ car.id }}" class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-lg">
+            <h4 class="font-semibold text-slate-900">Order Genuine Parts</h4>
+            <p class="mt-2 text-sm text-slate-600">Request parts specific to this car.</p>
+        </a>
+        <a href="{% url 'sell_car' %}?car_id={{ car.id }}" class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-lg">
+            <h4 class="font-semibold text-slate-900">Sell This Car</h4>
+            <p class="mt-2 text-sm text-slate-600">Start valuation and inspection request.</p>
+        </a>
+        <a href="{% url 'car_wash' %}?car_id={{ car.id }}" class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-lg">
+            <h4 class="font-semibold text-slate-900">Book Car Wash</h4>
+            <p class="mt-2 text-sm text-slate-600">Schedule wash service at your location.</p>
+        </a>
+    </div>
+</div>
+{% endblock %}

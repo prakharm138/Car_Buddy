@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="text-2xl font-bold">AI Car Health Assistant</h2>
+    <p class="mt-2 text-sm text-slate-600">Describe car symptoms to get a quick issue estimate and urgency level.</p>
+    <form method="post" class="mt-5 grid gap-3">
+        {% csrf_token %}
+        <label>Symptoms</label>
+        <textarea name="symptom" required placeholder="Example: brake squeaking while slowing down"></textarea>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if response %}
+    <div class="mt-6 rounded-xl border border-brand-100 bg-brand-50 p-4">
+        <p class="text-sm"><span class="font-semibold">Urgency:</span> {{ response.urgency }}</p>
+        <p class="text-sm mt-1"><span class="font-semibold">Probable issue:</span> {{ response.probable_issue }}</p>
+        <p class="text-sm mt-1"><span class="font-semibold">Estimated range:</span> {{ response.estimate }}</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

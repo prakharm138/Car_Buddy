@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mx-auto max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <h2 class="text-2xl font-bold tracking-tight text-slate-900">Login</h2>
+    <p class="mt-2 text-sm text-slate-600">Sign in to access your account and manage portal activities.</p>
+    <form method="post" class="mt-6 space-y-2">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Login</button>
+    </form>
+</div>
+{% endblock %}
